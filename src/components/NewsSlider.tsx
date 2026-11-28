@@ -14,8 +14,8 @@ export default function NewsSlider() {
       try {
         const activeNews = await getActiveNews();
         setNews(activeNews);
-      } catch (err) {
-        console.error('Error al cargar noticias:', err);
+      } catch {
+        console.error('Error al cargar noticias');
       } finally {
         setLoading(false);
       }
@@ -24,7 +24,6 @@ export default function NewsSlider() {
     loadNews();
   }, []);
 
-  // Cambio automático cada 5 segundos
   useEffect(() => {
     if (news.length <= 1 || isPaused) return;
 
@@ -35,7 +34,6 @@ export default function NewsSlider() {
     return () => clearInterval(interval);
   }, [news.length, isPaused]);
 
-  // Si no hay noticias activas, no mostrar el slider
   if (loading) {
     return (
       <div className="news-slider-loading">
@@ -63,7 +61,7 @@ export default function NewsSlider() {
           className="news-slider-track"
           style={{ transform: `translateX(-${currentIndex * 100}%)` }}
         >
-          {news.map((item, index) => (
+          {news.map((item) => (
             <div
               key={item.id}
               className="news-slide"
@@ -87,7 +85,6 @@ export default function NewsSlider() {
           ))}
         </div>
 
-        {/* Indicadores de puntos */}
         {news.length > 1 && (
           <div className="news-slider-dots">
             {news.map((_, index) => (
@@ -101,13 +98,11 @@ export default function NewsSlider() {
           </div>
         )}
 
-        {/* Badge de pausa */}
         {isPaused && news.length > 1 && (
           <div className="news-pause-indicator">⏸ Pausado</div>
         )}
       </div>
 
-      {/* Modal de detalle */}
       {selectedNews && (
         <NewsModal 
           news={selectedNews} 

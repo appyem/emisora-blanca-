@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { config } from '../config';
 import { getActiveNews, NewsItem } from '../services/newsService';
 import { getActiveAds, AdItem } from '../services/adsService';
+import AdModal from '../components/AdModal';
+import NewsModal from '../components/NewsModal';
 
 type PlayerStatus = 'idle' | 'loading' | 'playing' | 'paused' | 'error';
 
@@ -15,6 +17,8 @@ export default function HomePage() {
   const [news, setNews] = useState<NewsItem[]>([]);
   const [ads, setAds] = useState<AdItem[]>([]);
   const [currentAdIndex, setCurrentAdIndex] = useState(0);
+  const [selectedAd, setSelectedAd] = useState<AdItem | null>(null);
+  const [selectedNews, setSelectedNews] = useState<NewsItem | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -253,16 +257,15 @@ export default function HomePage() {
               <span className="ad-label">PUBLICIDAD</span>
               <div className="ad-slider">
                 {ads.map((ad, index) => (
-                  <div key={ad.id} className={`ad-slide ${index === currentAdIndex ? 'active' : ''}`}>
-                    {ad.link ? (
-                      <a href={ad.link} target="_blank" rel="noopener noreferrer">
-                        <img src={ad.image} alt={ad.clientName} />
-                      </a>
-                    ) : (
-                      <img src={ad.image} alt={ad.clientName} />
-                    )}
-                    {ad.description && <p className="ad-client-description">{ad.description}</p>}
-                    <p className="ad-client-name">{ad.clientName}</p>
+                  <div 
+                    key={ad.id} 
+                    className={`ad-slide ${index === currentAdIndex ? 'active' : ''}`}
+                    onClick={() => setSelectedAd(ad)}
+                  >
+                    <img src={ad.image} alt={ad.clientName} />
+                    <div className="ad-slide-title-bar">
+                      <span>{ad.clientName}</span>
+                    </div>
                   </div>
                 ))}
               </div>
@@ -292,9 +295,14 @@ export default function HomePage() {
           ) : (
             <div className="news-grid">
               {news.map((item) => (
-                <article key={item.id} className="news-card">
+                <article 
+                  key={item.id} 
+                  className="news-card"
+                  onClick={() => setSelectedNews(item)}
+                >
                   <div className="news-card-image">
                     <img src={item.image} alt={item.title} />
+                    <span className="news-card-read-more">Leer más →</span>
                   </div>
                   <div className="news-card-content">
                     <time className="news-date">
@@ -344,6 +352,14 @@ export default function HomePage() {
             <button className="modal-close" onClick={() => setShowTimerModal(false)}>Cerrar</button>
           </div>
         </div>
+      )}
+
+      {selectedAd && (
+        <AdModal ad={selectedAd} onClose={() => setSelectedAd(null)} />
+      )}
+
+      {selectedNews && (
+        <NewsModal news={selectedNews} onClose={() => setSelectedNews(null)} />
       )}
 
       <div className={`toast ${showToast ? 'show' : ''}`}>

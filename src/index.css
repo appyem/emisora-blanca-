@@ -764,11 +764,39 @@ body {
   .action-btn { padding: 0.6rem 0.8rem; font-size: 0.8rem; }
 }
 
-/* ===== SLIDER DE ANUNCIOS ===== */
+
+
+/* ===== BANNER PUBLICITARIO (LIMPIO) ===== */
+.ad-banner {
+  background: linear-gradient(135deg, rgba(29, 185, 84, 0.15), rgba(139, 92, 246, 0.15));
+  border: 1px solid var(--card-border);
+  border-radius: 24px;
+  padding: 1rem;
+  position: relative;
+  overflow: hidden;
+  height: 320px;
+  display: flex;
+  flex-direction: column;
+}
+
+.ad-label {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  font-size: 0.65rem;
+  color: var(--text-secondary);
+  letter-spacing: 1.5px;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 4px 10px;
+  border-radius: 10px;
+  z-index: 10;
+  font-weight: 600;
+}
+
 .ad-slider {
   position: relative;
   width: 100%;
-  height: 100%;
+  flex: 1;
   overflow: hidden;
   border-radius: 16px;
 }
@@ -781,10 +809,8 @@ body {
   height: 100%;
   opacity: 0;
   transition: opacity 0.6s ease;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  cursor: pointer;
+  overflow: hidden;
 }
 
 .ad-slide.active {
@@ -795,30 +821,38 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 16px;
+  display: block;
+  transition: transform 0.4s ease;
 }
 
-.ad-client-name {
+.ad-slide:hover img {
+  transform: scale(1.03);
+}
+
+.ad-slide-title-bar {
   position: absolute;
-  bottom: 10px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: rgba(0, 0, 0, 0.7);
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent);
+  padding: 2rem 1rem 0.8rem;
+  pointer-events: none;
+}
+
+.ad-slide-title-bar span {
   color: white;
-  padding: 4px 12px;
-  border-radius: 12px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  backdrop-filter: blur(10px);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
 }
 
 .ad-dots {
   position: absolute;
-  bottom: 10px;
-  right: 12px;
+  top: 18px;
+  left: 18px;
   display: flex;
   gap: 5px;
-  z-index: 5;
+  z-index: 10;
 }
 
 .ad-dot {
@@ -838,27 +872,327 @@ body {
   border-radius: 10px;
 }
 
+/* ===== MODAL DE ANUNCIO ===== */
+.ad-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(10px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 1rem;
+  animation: fadeIn 0.3s ease;
+}
+
+.ad-modal {
+  background: rgba(20, 20, 30, 0.98);
+  border: 1px solid var(--card-border);
+  border-radius: 24px;
+  max-width: 500px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  animation: slideUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.ad-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+  transition: all 0.2s ease;
+}
+
+.ad-modal-close:hover {
+  background: rgba(255, 77, 77, 0.3);
+  border-color: #ff4d4d;
+  transform: rotate(90deg);
+}
+
+.ad-modal-image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 240px;
+  overflow: hidden;
+  border-radius: 24px 24px 0 0;
+}
+
+.ad-modal-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ad-modal-sponsor-label {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(139, 92, 246, 0.9);
+  color: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.ad-modal-content {
+  padding: 1.5rem;
+}
+
+.ad-modal-title {
+  color: white;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  line-height: 1.3;
+}
+
+.ad-modal-description {
+  color: #d0d0d0;
+  font-size: 1rem;
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+  white-space: pre-wrap;
+}
+
+.ad-modal-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+  color: white;
+  padding: 0.9rem 1.5rem;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+  width: 100%;
+  justify-content: center;
+}
+
+.ad-modal-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(139, 92, 246, 0.4);
+}
+
 @media (max-width: 900px) {
   .ad-banner {
+    height: 220px;
+  }
+  .ad-modal-image-wrapper {
     height: 200px;
   }
 }
 
-/* Descripción del patrocinador en el banner */
-.ad-client-description {
-  position: absolute;
-  bottom: 38px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: rgba(0, 0, 0, 0.75);
-  color: white;
-  padding: 6px 14px;
-  border-radius: 12px;
-  font-size: 0.75rem;
-  font-weight: 400;
+@media (max-width: 500px) {
+  .ad-banner {
+    height: 180px;
+  }
+  .ad-modal-image-wrapper {
+    height: 180px;
+  }
+  .ad-modal-title {
+    font-size: 1.2rem;
+  }
+  .ad-modal-description {
+    font-size: 0.9rem;
+  }
+}
+
+/* ===== MODAL DE NOTICIAS (NUEVO) ===== */
+.news-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.85);
   backdrop-filter: blur(10px);
-  max-width: 90%;
-  text-align: center;
-  line-height: 1.4;
-  font-style: italic;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 1rem;
+  animation: fadeIn 0.3s ease;
+}
+
+.news-modal {
+  background: rgba(20, 20, 30, 0.98);
+  border: 1px solid var(--card-border);
+  border-radius: 24px;
+  max-width: 500px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  animation: slideUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.news-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+  transition: all 0.2s ease;
+}
+
+.news-modal-close:hover {
+  background: rgba(255, 77, 77, 0.3);
+  border-color: #ff4d4d;
+  transform: rotate(90deg);
+}
+
+.news-modal-image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 240px;
+  overflow: hidden;
+  border-radius: 24px 24px 0 0;
+}
+
+.news-modal-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.news-modal-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(29, 185, 84, 0.9);
+  color: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.news-modal-content {
+  padding: 1.5rem;
+}
+
+.news-modal-date {
+  color: var(--accent-color);
+  font-size: 0.85rem;
+  text-transform: capitalize;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.news-modal-title {
+  color: white;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  line-height: 1.3;
+}
+
+.news-modal-text {
+  color: #d0d0d0;
+  font-size: 1rem;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.news-modal-actions {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--card-border);
+}
+
+.news-modal-share {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: rgba(37, 211, 102, 0.15);
+  color: #25D366;
+  border: 1px solid rgba(37, 211, 102, 0.3);
+  padding: 0.9rem 1.5rem;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width: 100%;
+  justify-content: center;
+}
+
+.news-modal-share:hover {
+  background: rgba(37, 211, 102, 0.25);
+  transform: translateY(-2px);
+}
+
+/* Badge "Leer más" en cards de noticias */
+.news-card-read-more {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  background: rgba(29, 185, 84, 0.9);
+  color: white;
+  padding: 4px 10px;
+  border-radius: 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.3s ease;
+  pointer-events: none;
+}
+
+.news-card:hover .news-card-read-more {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 900px) {
+  .news-modal-image-wrapper {
+    height: 200px;
+  }
+}
+
+@media (max-width: 500px) {
+  .news-modal-image-wrapper {
+    height: 180px;
+  }
+  .news-modal-title {
+    font-size: 1.2rem;
+  }
+  .news-modal-text {
+    font-size: 0.9rem;
+  }
 }
